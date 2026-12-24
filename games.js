@@ -58,7 +58,7 @@ const WORDS = {
     tofoText: 'Tia Celeste flies the plane and you work the camera. Find the whale shark first, then dolphins, flamingos and horses on the beach. There are 23 things to photograph.', playNow: 'Play', code: 'On GitHub',
     kari: 'Built on <a data-l="cape">Cape of Good Shots</a> by <a data-l="kari">karischoonbee</a>, which grew from <a data-l="mabamba">Mabamba</a> by soldierinwhite. Play those too!',
     next: 'More flights', street: 'Maputo street games', streetText: 'Quick, funny runs through the city.',
-    team: 'Who makes them', thanks: 'Thank you, Kari', thanksText: 'Our first game exists because Kari shared Cape of Good Shots with everyone. We shared ours too, so anyone can learn from it.',
+    team: 'Who makes them', teamText: 'Maningue Nice Studios is our household game studio.', thanks: 'Thank you, Kari', thanksText: 'Our first game exists because Kari shared Cape of Good Shots with everyone. We shared ours too, so anyone can learn from it.',
     all: 'Our studio on GitHub', maningue: '“Maningue nice” is what you say in Mozambique when something is very, very nice.',
   },
   pt: {
@@ -68,7 +68,7 @@ const WORDS = {
     tofoText: 'A Tia Celeste pilota o avião e tu tratas da câmara. Encontra primeiro o tubarão-baleia, depois golfinhos, flamingos e cavalos na praia. Há 23 coisas para fotografar.', playNow: 'Jogar', code: 'No GitHub',
     kari: 'Feito a partir de <a data-l="cape">Cape of Good Shots</a>, de <a data-l="kari">karischoonbee</a>, que nasceu de <a data-l="mabamba">Mabamba</a>, de soldierinwhite. Joga esses também!',
     next: 'Mais voos', street: 'Jogos de rua de Maputo', streetText: 'Corridas rápidas e divertidas pela cidade.',
-    team: 'Quem os faz', thanks: 'Obrigado, Kari', thanksText: 'O nosso primeiro jogo existe porque Kari partilhou Cape of Good Shots com toda a gente. Nós também partilhámos o nosso, para que todos possam aprender com ele.',
+    team: 'Quem os faz', teamText: 'A Maningue Nice Studios é o estúdio de jogos cá de casa.', thanks: 'Obrigado, Kari', thanksText: 'O nosso primeiro jogo existe porque Kari partilhou Cape of Good Shots com toda a gente. Nós também partilhámos o nosso, para que todos possam aprender com ele.',
     all: 'O nosso estúdio no GitHub', maningue: '“Maningue nice” é o que se diz em Moçambique quando uma coisa é mesmo muito boa.',
   },
 };

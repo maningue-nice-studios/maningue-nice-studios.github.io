@@ -1,6 +1,6 @@
 # Maningue Nice Studios
 
-The studio's home page: every game, how far along it is, where to play it, and who makes them. In English and Portuguese.
+Maningue Nice Studios is our household game studio. This is its home page: every game, how far along it is, where to play it, and who makes them. In English and Portuguese.
 
 It is plain HTML, CSS and JavaScript. There is nothing to build. To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
