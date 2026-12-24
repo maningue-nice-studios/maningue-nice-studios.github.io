@@ -12,7 +12,7 @@
     all('[data-h]').forEach(e => { e.innerHTML = W[e.dataset.h]; });
     all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
-    $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link(f.id + '.play')}">${W.playNow}</a></p>` : ''}</li>`).join('');
+    $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a></p>` : ''}</li>`).join('');
     $('#street').innerHTML = STREET.map(g => {
       const { play, code } = LINKS[g.id], go = (play && g.status === 'play' ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
       return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
@@ -24,8 +24,12 @@
   draw();
 
   // a finished game gets its Play button the moment its own page is online
-  for (const g of [...STREET, ...FLIGHTS]) if (g.status === 'soon' && link(g.id + '.play')) fetch(link(g.id + '.play'), { cache: 'no-cache' })
+  for (const g of STREET) if (g.status === 'soon' && link(g.id + '.play')) fetch(link(g.id + '.play'), { cache: 'no-cache' })
     .then(r => r.ok ? r.text() : 'Jekyll').then(t => { if (!/jekyll/i.test(t)) { g.status = 'play'; draw(); } }) // GitHub shows the read-me, made with Jekyll, when it serves the wrong folder
+    .catch(() => { /* not there yet */ });
+  // and a flight gets its button once the game's own list of flights has it
+  if (FLIGHTS.some(f => f.status !== 'play')) fetch(link('giants.play') + 'js/which.js', { cache: 'no-cache' })
+    .then(r => r.ok ? r.text() : '').then(t => { const list = /FLIGHTS\s*=\s*\[([^\]]*)\]/.exec(t)?.[1] || ''; for (const f of FLIGHTS) if (list.includes(`'${f.place}'`)) f.status = 'play'; draw(); })
     .catch(() => { /* not there yet */ });
 
   // the chapa honks, and the cobrador shouts

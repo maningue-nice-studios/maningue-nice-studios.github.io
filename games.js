@@ -23,21 +23,23 @@ const STATUS = {
 };
 
 const STREET = [
-  { id: 'ponto', art: 'ponto-final.svg', edge: 'edge-sea.svg', status: 'soon', name: 'Ponto Final',
+  { id: 'ponto', art: 'ponto-final.svg', edge: 'edge-sea.svg', status: 'play', name: 'Ponto Final',
     alt: { en: 'A cobrador runs back to his chapa with bread and bagias in his hand, because the light has turned green.', pt: 'Um cobrador corre para a chapa com pão com bagia na mão, porque o sinal ficou verde.' },
     text: { en: 'You’re the cobrador. The light is red, the pão com bagia is hot, and your chapa won’t wait. Run!', pt: 'És o cobrador. O sinal está vermelho, o pão com bagia está quente e a chapa não espera. Corre!' } },
-  { id: 'tchova', art: 'tchova.svg', edge: 'edge-leaf.svg', status: 'soon', name: 'Tchova Xita Duma Race!!',
+  { id: 'tchova', art: 'tchova.svg', edge: 'edge-leaf.svg', status: 'play', name: 'Tchova Xita Duma Race!!',
     alt: { en: 'A coconut seller pushes a full handcart so fast that coconuts fly off.', pt: 'Um vendedor de cocos empurra uma tchova tão depressa que os cocos voam.' },
     text: { en: 'Push a cart piled high with coconuts between the cars. Go fast, but don’t lose your load.', pt: 'Empurra uma tchova cheia de cocos pelo meio dos carros. Vai depressa, mas não percas a carga.' } },
-  { id: 'corvo', art: 'corvo.svg', edge: 'edge-pink.svg', status: 'soon', name: { en: 'The crow game', pt: 'O jogo dos corvos' },
+  { id: 'corvo', art: 'corvo.svg', edge: 'edge-pink.svg', status: 'play', name: { en: 'The crow game', pt: 'O jogo dos corvos' },
     alt: { en: 'A runner with a crow on their head carries a rubbish bag along the beach while more crows fly in.', pt: 'Alguém corre pela praia com um corvo na cabeça e um saco de lixo na mão, e chegam mais corvos.' },
     text: { en: 'On Avenida Marginal, the crows want your head for a nest. Clean the beach and they’ll leave you alone. Its name for now is “Corre, Corvo!”', pt: 'Na Avenida Marginal, os corvos querem fazer ninho na tua cabeça. Limpa a praia e eles deixam-te em paz. Por agora chama-se “Corre, Corvo!”' } },
 ];
 
+// Flights inside Giants of Mozambique. "place" is the flight's name in that game, so Play opens it directly.
+// A flight marked 'build' gets its Play button by itself once the game online has it.
 const FLIGHTS = [
-  { id: 'giants', art: 'vilankulo.svg', status: 'soon', name: 'Vilankulo', animal: { en: 'Look for the dugong', pt: 'Procura o dugongo' } },
-  { art: 'inhaca.svg', status: 'build', name: { en: 'Maputo to Inhaca', pt: 'De Maputo à Inhaca' }, animal: { en: 'Look for the elephants', pt: 'Procura os elefantes' } },
-  { art: 'bilene.svg', status: 'build', name: 'Bilene', animal: { en: 'Look for the leatherback turtle', pt: 'Procura a tartaruga-de-couro' } },
+  { place: 'vilankulo', art: 'vilankulo.svg', status: 'play', name: 'Vilankulo', animal: { en: 'Look for the dugong', pt: 'Procura o dugongo' } },
+  { place: 'inhaca', art: 'inhaca.svg', status: 'play', name: { en: 'Maputo to Inhaca', pt: 'De Maputo à Inhaca' }, animal: { en: 'Look for the elephants', pt: 'Procura os elefantes' } },
+  { place: 'bilene', art: 'bilene.svg', status: 'build', name: 'Bilene', animal: { en: 'Look for the leatherback turtle', pt: 'Procura a tartaruga-de-couro' } },
 ];
 
 const TEAM = [
