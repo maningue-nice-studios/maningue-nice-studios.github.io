@@ -8,8 +8,8 @@ It is plain HTML, CSS and JavaScript. There is nothing to build. To see it on yo
 
 Nearly everything you would want to change is in [`games.js`](games.js):
 
-- **A link:** `LINKS`, at the top. Give a game a `play` or `code` address and its button appears.
-- **How far a game is:** set its `status` to `play`, `build`, `idea` or `planned`.
+- **A link:** `LINKS`, at the top. Each game has a `play` and a `code` address.
+- **How far a game is:** set its `status` to `play`, `soon`, `build`, `idea` or `planned`. With `soon`, the page checks the game's address by itself and shows the Play button once the game is online.
 - **The words:** each one is there twice, in English (`en`) and Portuguese (`pt`).
 - **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
 

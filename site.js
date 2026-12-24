@@ -12,9 +12,9 @@
     all('[data-h]').forEach(e => { e.innerHTML = W[e.dataset.h]; });
     all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
-    $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}</li>`).join('');
+    $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link(f.id + '.play')}">${W.playNow}</a></p>` : ''}</li>`).join('');
     $('#street').innerHTML = STREET.map(g => {
-      const { play, code } = LINKS[g.id], go = (play ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
+      const { play, code } = LINKS[g.id], go = (play && g.status === 'play' ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
       return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
     }).join('');
     $('#people').innerHTML = TEAM.map(p => `<li><img src="art/${p.art}" alt="" width="320" height="320"><h3>${p.name}</h3><p>${p.role[lang]}</p></li>`).join('');
@@ -22,6 +22,11 @@
   }
   for (const l of ['pt', 'en']) $('#lang-' + l).addEventListener('click', () => { lang = l; try { localStorage.setItem('mns-lang', l); } catch { /* fine */ } draw(); });
   draw();
+
+  // a finished game gets its Play button the moment its own page is online
+  for (const g of [...STREET, ...FLIGHTS]) if (g.status === 'soon' && link(g.id + '.play')) fetch(link(g.id + '.play'), { cache: 'no-cache' })
+    .then(r => r.ok ? r.text() : 'Jekyll').then(t => { if (!/jekyll/i.test(t)) { g.status = 'play'; draw(); } }) // GitHub shows the read-me, made with Jekyll, when it serves the wrong folder
+    .catch(() => { /* not there yet */ });
 
   // the chapa honks, and the cobrador shouts
   let ctx, n = 0, timer;

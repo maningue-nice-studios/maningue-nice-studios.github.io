@@ -60,7 +60,7 @@ section::before,footer::before{content:"";position:absolute;inset:0 0 auto;heigh
 article{background:var(--cream);border:5px solid var(--ink);border-radius:26px;padding:clamp(20px,2.6vw,36px)}
 article h3{font-size:clamp(32px,4.2vw,50px);margin:16px 0 10px}
 .board{display:inline-block;padding:5px 14px 8px;border:4px solid var(--ink);border-radius:9px;font-size:17px;line-height:1.2;background:#fff;color:var(--ink)}
-.board.play{background:var(--red);color:#fff}.board.build{background:var(--gold)}.board.idea{background:#fff}.board.planned{background:var(--cream)}
+.board.play{background:var(--red);color:#fff}.board.soon{background:#c6e36b}.board.build{background:var(--gold)}.board.idea{background:#fff}.board.planned{background:var(--cream)}
 .go{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 26px}
 .more{justify-content:center;margin:34px 0 0}
 .credit{font-size:16px}
@@ -73,7 +73,9 @@ article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 .flights img{width:min(100%,290px)}
 .flights h4{font:400 clamp(20px,2vw,26px)/1.15 var(--head);margin:10px 0 4px;color:#fff}
 .flights p{font-weight:700}
+.flights .go{justify-content:center;margin:14px 0 0}
 .flights .board{margin-top:10px;color:var(--ink);font-weight:400}
+.flights .board.play{color:#fff}
 
 /* capulanas hanging at the market */
 .market{overflow-x:clip;background:var(--ink);color:var(--cream)}
@@ -111,7 +113,7 @@ footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
   .cloths{grid-template-columns:minmax(0,1fr);gap:58px;max-width:520px;margin-inline:auto}
   .flights{grid-template-columns:minmax(0,1fr);gap:26px}
   .flights li{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:16px;text-align:left;align-content:center;align-items:center}
-  .flights img{grid-row:1/4}.flights h4{align-self:end;margin:0}.flights .board{justify-self:start;align-self:start;margin-top:6px}
+  .flights img{grid-row:1/5}.flights .go{justify-content:flex-start}.flights h4{align-self:end;margin:0}.flights .board{justify-self:start;align-self:start;margin-top:6px}
   .team{grid-template-columns:minmax(0,1fr);gap:14px}
   .team li{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;text-align:left}
   .team img{grid-row:1/3}.team h3{align-self:end;margin:0;font-size:clamp(24px,7.4vw,36px)}
