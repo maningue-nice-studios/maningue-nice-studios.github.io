@@ -56,11 +56,12 @@ const TEAM = [
 const SHOUTS = ['Costa do Sol! Costa do Sol!', 'Já vamos sair!', 'Há lugar, há lugar!', 'Maningue nice!'];
 
 // Flights still to come, from north to south. Each gets its Play button by itself once the game online has a flight
-// whose name there fits "match".
+// whose name there fits "match", and then says which animal to look for, if one is named here.
 const PLANNED = [
   { match: /wimbe|m[ou]rrebue|pemba/, name: { en: 'Wimbe to Murrébuè', pt: 'Do Wimbe a Murrébuè' } },
   { match: /nacala|ilha|mocambique/, name: { en: 'Nacala to Ilha de Moçambique', pt: 'De Nacala à Ilha de Moçambique' } },
   { match: /chocas/, name: 'Chocas Mar' },
+  { match: /gorongosa/, name: 'Gorongosa', animal: { en: 'Look for the lions', pt: 'Procura os leões' } },
   { match: /pomene|massinga|morrungulo/, name: { en: 'Massinga to Pomene', pt: 'De Massinga a Pomene' } },
   { match: /inharrime/, name: { en: 'Inharrime lagoons', pt: 'Lagoas de Inharrime' } },
   { match: /xai|chidenguele/, name: { en: 'Xai-Xai to Chidenguele', pt: 'De Xai-Xai a Chidenguele' } },
@@ -73,7 +74,7 @@ const WORDS = {
   en: {
     navGames: 'Games', navTeam: 'Team', navThanks: 'Thanks',
     lead: 'We make games set in real places in Mozambique.', play: 'Play Giants of Tofo', tapHint: 'Press the chapa. Then press the sun.',
-    giants: 'Giants of Mozambique', giantsText: 'Fly low over the sea with a long lens and find the giants who live there.',
+    giants: 'Giants of Mozambique', giantsText: 'Fly low over Mozambique with a long lens and find the giants who live there.',
     tofoText: 'Tia Celeste flies the plane and you work the camera. Find the whale shark first, then dolphins, flamingos and horses on the beach. There are 23 things to photograph.', playNow: 'Play', code: 'On GitHub',
     kari: 'Built on <a data-l="cape">Cape of Good Shots</a> by <a data-l="kari">karischoonbee</a>, which grew from <a data-l="mabamba">Mabamba</a> by soldierinwhite. Play those too!',
     next: 'More flights', planned: 'Flights to come', street: 'Maputo street games', streetText: 'Quick, funny runs through the city.',
@@ -83,7 +84,7 @@ const WORDS = {
   pt: {
     navGames: 'Jogos', navTeam: 'Equipa', navThanks: 'Obrigado',
     lead: 'Jogos que se passam em lugares reais de Moçambique.', play: 'Jogar Giants of Tofo', tapHint: 'Carrega na chapa. Depois carrega no sol.',
-    giants: 'Giants of Mozambique', giantsText: 'Voa baixinho sobre o mar com uma grande lente e encontra os gigantes que lá vivem.',
+    giants: 'Giants of Mozambique', giantsText: 'Voa baixinho sobre Moçambique com uma grande lente e encontra os gigantes que lá vivem.',
     tofoText: 'A Tia Celeste pilota o avião e tu tratas da câmara. Encontra primeiro o tubarão-baleia, depois golfinhos, flamingos e cavalos na praia. Há 23 coisas para fotografar.', playNow: 'Jogar', code: 'No GitHub',
     kari: 'Feito a partir de <a data-l="cape">Cape of Good Shots</a>, de <a data-l="kari">karischoonbee</a>, que nasceu de <a data-l="mabamba">Mabamba</a>, de soldierinwhite. Joga esses também!',
     next: 'Mais voos', planned: 'Voos a caminho', street: 'Jogos de rua de Maputo', streetText: 'Corridas rápidas e divertidas pela cidade.',

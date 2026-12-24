@@ -22,7 +22,7 @@ Nearly everything you would want to change is in [`games.js`](games.js):
 
 - **A link:** `LINKS`, at the top. Each game has a `play` and a `code` address.
 - **How far a game is:** set its `status` to `play`, `soon`, `build`, `idea` or `planned`. With `soon` or `build`, the page checks the game's address by itself and shows the Play button once the game is online.
-- **A flight in Giants of Mozambique:** `FLIGHTS` has the ones with a picture, and `PLANNED` the ones still to come. A Play button appears by itself once the game online has the flight.
+- **A flight in Giants of Mozambique:** `FLIGHTS` has the ones with a picture, and `PLANNED` the ones still to come. A Play button, and the animal to look for if you name one, appears by itself once the game online has the flight.
 - **The words:** each one is there twice, in English (`en`) and Portuguese (`pt`).
 - **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
 

@@ -13,7 +13,7 @@
     all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
     $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a></p>` : ''}</li>`).join('');
-    $('#planned').innerHTML = PLANNED.map(f => `<li><h4>${say(f.name, lang)}</h4>${f.place ? `<a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a>` : `<p>${STATUS.planned[lang]}</p>`}</li>`).join('');
+    $('#planned').innerHTML = PLANNED.map(f => `<li><h4>${say(f.name, lang)}${f.place && f.animal ? `<span>${f.animal[lang]}</span>` : ''}</h4>${f.place ? `<a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a>` : `<p>${STATUS.planned[lang]}</p>`}</li>`).join('');
     $('#street').innerHTML = STREET.map(g => {
       const { play, code } = LINKS[g.id], go = (play && g.status === 'play' ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code && g.status !== 'build' ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
       return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
