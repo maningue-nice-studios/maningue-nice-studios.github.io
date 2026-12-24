@@ -1,0 +1,34 @@
+# Maningue Nice Studios
+
+The studio's home page: every game, how far along it is, where to play it, and who makes them. In English and Portuguese.
+
+It is plain HTML, CSS and JavaScript. There is nothing to build. To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+## Change something
+
+Nearly everything you would want to change is in [`games.js`](games.js):
+
+- **A link:** `LINKS`, at the top. Give a game a `play` or `code` address and its button appears.
+- **How far a game is:** set its `status` to `play`, `build`, `idea` or `planned`.
+- **The words:** each one is there twice, in English (`en`) and Portuguese (`pt`).
+- **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
+
+## The pictures
+
+The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, whale shark, people), `tools/draw.mjs` puts them into scenes, and `tools/ink.mjs` holds the colours. After a change:
+
+```
+cd tools
+npm install
+node draw.mjs
+```
+
+That writes the files in `art/` and the big picture inside `index.html`. The look comes from Mozambican capulanas: a round picture in a scalloped frame, lettering over it, and a patterned border.
+
+## Credits
+
+- **Giants of Tofo** is built on [Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee), which is based on [Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite).
+- The four photographs in `art/` are screenshots of Giants of Tofo. Its satellite pictures contain modified Copernicus Sentinel data 2026. All its sources are listed in [its read-me](https://github.com/nlauchande/giants-of-tofo#readme).
+- Lettering: Rammetto One and Andika, both under the SIL Open Font License, cut down to the letters the page needs. The licences are in `fonts/`.
+
+Made with [Claude Code](https://claude.com/claude-code).

@@ -1,0 +1,47 @@
+{
+  const $ = s => document.querySelector(s), all = s => document.querySelectorAll(s);
+  const link = k => k.split('.').reduce((o, x) => o && o[x], LINKS) || '';
+  const say = (v, l) => typeof v === 'string' ? v : v[l];
+  let lang = 'en';
+  try { lang = localStorage.getItem('mns-lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en'); } catch { /* private window */ }
+
+  function draw() {
+    const W = WORDS[lang], board = s => `<p class="board ${s}">${STATUS[s][lang]}</p>`;
+    document.documentElement.lang = lang;
+    all('[data-t]').forEach(e => { e.textContent = W[e.dataset.t]; });
+    all('[data-h]').forEach(e => { e.innerHTML = W[e.dataset.h]; });
+    all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
+    for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
+    $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}</li>`).join('');
+    $('#street').innerHTML = STREET.map(g => {
+      const { play, code } = LINKS[g.id], go = (play ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
+      return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
+    }).join('');
+    $('#people').innerHTML = TEAM.map(p => `<li><img src="art/${p.art}" alt="" width="320" height="320"><h3>${p.name}</h3><p>${p.role[lang]}</p></li>`).join('');
+    all('[data-l]').forEach(e => { e.href = link(e.dataset.l); });
+  }
+  for (const l of ['pt', 'en']) $('#lang-' + l).addEventListener('click', () => { lang = l; try { localStorage.setItem('mns-lang', l); } catch { /* fine */ } draw(); });
+  draw();
+
+  // the chapa honks, and the cobrador shouts
+  let ctx, n = 0, timer;
+  function honk() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+      for (const [at, len] of [[0, .13], [.2, .34]]) for (const f of [415, 523]) {
+        const o = ctx.createOscillator(), v = ctx.createGain(), t = ctx.currentTime + at; o.type = 'square'; o.frequency.value = f;
+        v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.05, t + .015); v.gain.setValueAtTime(.05, t + len - .03); v.gain.linearRampToValueAtTime(0, t + len);
+        o.connect(v).connect(ctx.destination); o.start(t); o.stop(t + len);
+      }
+    } catch { /* no sound here, the shout still shows */ }
+    const box = $('.scene').getBoundingClientRect(), bus = [...all('.chapa .idle')].find(b => b.getBoundingClientRect().width), b = bus.getBoundingClientRect(), s = $('#shout');
+    s.textContent = SHOUTS[n++ % SHOUTS.length]; s.classList.remove('on');
+    const half = s.offsetWidth / 2 + 10; s.style.left = Math.min(box.width - half, Math.max(half, b.left - box.left + b.width * .55)) + 'px'; s.style.top = b.top - box.top + b.height * .1 + 'px';
+    void s.offsetWidth; s.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => s.classList.remove('on'), 2200);
+  }
+  all('.chapa').forEach(c => c.addEventListener('click', honk)); $('#honk').addEventListener('click', honk);
+  // the sun and the moon take turns
+  all('.sun').forEach(s => s.addEventListener('click', () => $('.hero').classList.toggle('night')));
+  // things only move while you can see them
+  new IntersectionObserver(([e]) => $('.hero').classList.toggle('run', e.isIntersecting)).observe($('.scene'));
+}

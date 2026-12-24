@@ -1,0 +1,7 @@
+{
+  "name": "maningue-nice-studios-drawings",
+  "private": true,
+  "type": "module",
+  "scripts": { "draw": "node draw.mjs" },
+  "dependencies": { "opentype.js": "2.0.2" }
+}
