@@ -3,9 +3,11 @@
 const LINKS = {
   studio: 'https://github.com/maningue-nice-studios',
   tofo: { play: 'https://nlauchande.github.io/giants-of-tofo/', code: 'https://github.com/nlauchande/giants-of-tofo' },
-  ponto: { play: '', code: '' },   // fill these in when the game has a page and a repo, and the buttons appear
-  tchova: { play: '', code: '' },
-  corvo: { play: '', code: '' },
+  // Fill in "play" once a game can be played, and its Play button appears.
+  giants: { play: '', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique' },
+  ponto: { play: '', code: 'https://github.com/maningue-nice-studios/ponto-final' },
+  tchova: { play: '', code: 'https://github.com/maningue-nice-studios/tchova-xita-duma-race' },
+  corvo: { play: '', code: 'https://github.com/maningue-nice-studios/crow-game' },
   cape: 'https://github.com/karischoonbee/overstrand_photography_sim',
   kari: 'https://github.com/karischoonbee',
   mabamba: 'https://github.com/soldierinwhite/mabamba',
@@ -51,7 +53,7 @@ const WORDS = {
     navGames: 'Games', navTeam: 'Team', navThanks: 'Thanks',
     lead: 'We make games set in real places in Mozambique.', play: 'Play Giants of Tofo', tapHint: 'Press the chapa. Then press the sun.',
     giants: 'Giants of Mozambique', giantsText: 'Fly low over the sea with a long lens and find the giants who live there.',
-    tofoText: 'Tia Celeste flies the plane and you work the camera. Find the whale shark first, then dolphins, flamingos and horses on the beach. There are 23 things to photograph.', playNow: 'Play', code: 'See the code',
+    tofoText: 'Tia Celeste flies the plane and you work the camera. Find the whale shark first, then dolphins, flamingos and horses on the beach. There are 23 things to photograph.', playNow: 'Play', code: 'On GitHub',
     kari: 'Built on <a data-l="cape">Cape of Good Shots</a> by <a data-l="kari">karischoonbee</a>, which grew from <a data-l="mabamba">Mabamba</a> by soldierinwhite. Play those too!',
     next: 'Next flights', street: 'Maputo street games', streetText: 'Quick, funny runs through the city.',
     team: 'Who makes them', thanks: 'Thank you, Kari', thanksText: 'Our first game exists because Kari shared Cape of Good Shots with everyone. We shared ours too, so anyone can learn from it.',
@@ -61,7 +63,7 @@ const WORDS = {
     navGames: 'Jogos', navTeam: 'Equipa', navThanks: 'Obrigado',
     lead: 'Jogos que se passam em lugares reais de Moçambique.', play: 'Jogar Giants of Tofo', tapHint: 'Carrega na chapa. Depois carrega no sol.',
     giants: 'Giants of Mozambique', giantsText: 'Voa baixinho sobre o mar com uma grande lente e encontra os gigantes que lá vivem.',
-    tofoText: 'A Tia Celeste pilota o avião e tu tratas da câmara. Encontra primeiro o tubarão-baleia, depois golfinhos, flamingos e cavalos na praia. Há 23 coisas para fotografar.', playNow: 'Jogar', code: 'Ver o código',
+    tofoText: 'A Tia Celeste pilota o avião e tu tratas da câmara. Encontra primeiro o tubarão-baleia, depois golfinhos, flamingos e cavalos na praia. Há 23 coisas para fotografar.', playNow: 'Jogar', code: 'No GitHub',
     kari: 'Feito a partir de <a data-l="cape">Cape of Good Shots</a>, de <a data-l="kari">karischoonbee</a>, que nasceu de <a data-l="mabamba">Mabamba</a>, de soldierinwhite. Joga esses também!',
     next: 'Próximos voos', street: 'Jogos de rua de Maputo', streetText: 'Corridas rápidas e divertidas pela cidade.',
     team: 'Quem os faz', thanks: 'Obrigado, Kari', thanksText: 'O nosso primeiro jogo existe porque Kari partilhou Cape of Good Shots com toda a gente. Nós também partilhámos o nosso, para que todos possam aprender com ele.',
