@@ -41,9 +41,9 @@ const FLIGHTS = [
 ];
 
 const TEAM = [
-  { name: 'Natu', art: 'team-manager.svg', role: { en: 'Manager of the Team', pt: 'Gestor da equipa' } },
-  { name: 'Vivianne', art: 'team-design.svg', role: { en: 'Game Designer Lead', pt: 'Líder de design de jogos' } },
-  { name: 'Carlos', art: 'team-test.svg', role: { en: 'Test Lead', pt: 'Líder de testes' } },
+  { name: 'Natu', art: 'natu.svg', role: { en: 'Manager of the Team', pt: 'Gestor da equipa' } },
+  { name: 'Vivianne', art: 'vivianne.svg', role: { en: 'Game Designer Lead', pt: 'Líder de design de jogos' } },
+  { name: 'Carlos', art: 'carlos.svg', role: { en: 'Test Lead', pt: 'Líder de testes' } },
 ];
 
 // What the cobrador shouts when you press the chapa.

@@ -36,7 +36,7 @@ const natu = el('clipPath', { id: 'nt' }, el('path', { d: 'M32,340C34,262 68,240
   + line('M147,160C141,166 146,171 152,168M173,160C179,166 174,171 168,168M155,170q5,3 10,0', Nd, 4.5)
   + eye(137, 138, 11.5, 8.6) + eye(183, 138, 11.5, 8.6)
   + line('M117,120C125,109 139,108 149,115M203,120C195,109 181,108 171,115', C.ink, 9), 'translate(-16 0) scale(1.1 1)');
-medal('team-manager.svg', natu, { petal: C.leaf, dot: C.gold }, C.gold);
+medal('natu.svg', natu, { petal: C.leaf, dot: C.gold }, C.gold);
 
 // ---- Vivianne: long blue-grey braids, red top with a festive print
 const V = '#99592f', Vd = '#6b381f', sl = '#7f95b1', sld = '#4d617d', top = '#df2340';
@@ -70,7 +70,7 @@ const vivi = braid([[122, 96], [84, 130], [92, 190], [100, 262]], 11) + braid([[
   + braid([[178, 60], [206, 68], [222, 100], [221, 145]], 11, [[220, 190], [210, 226], [217, 306]])
   + braid([[168, 60], [190, 68], [204, 96], [208, 134]], 11, [[214, 176], [196, 220], [203, 298]])
   + braid([[190, 59], [166, 50], [146, 52], [130, 66]], 10), 'translate(-16 5) scale(1.1 1)');
-medal('team-design.svg', vivi, { petal: C.gold, dot: C.pink }, C.cream);
+medal('vivianne.svg', vivi, { petal: C.gold, dot: C.pink }, C.cream);
 
 // ---- Carlos: navy T-shirt, eyes to the side, two thumbs up
 const K = '#ae6d42', Kd = '#7b4427', navy = '#26386b';
@@ -86,4 +86,4 @@ const carlos = tee(navy, 252, .98) + line('M70,276C74,290 74,300 72,320M250,276C
     + eye(131, 136, 11, 8.5, -4.5) + eye(177, 136, 11, 8.5, -4.5)
     + line('M118,119C124,111 138,110 146,116M163,116C171,109 186,110 193,118', C.ink, 7.5), 'translate(1 -4) rotate(-4 160 140)')
   + thumb(0) + thumb(1);
-medal('team-test.svg', carlos, { petal: C.orange, dot: C.lime }, '#8fd8cf');
+medal('carlos.svg', carlos, { petal: C.orange, dot: C.lime }, '#8fd8cf');
