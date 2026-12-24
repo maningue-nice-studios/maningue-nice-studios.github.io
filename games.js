@@ -3,7 +3,7 @@
 const LINKS = {
   studio: 'https://github.com/maningue-nice-studios',
   tofo: { play: 'https://nlauchande.github.io/giants-of-tofo/', code: 'https://github.com/nlauchande/giants-of-tofo' },
-  // A game marked 'soon' is finished but may not be online yet, and one marked 'build' is still being made. The page looks at its "play" address by itself,
+  // A game marked 'soon' can be played but may not be online yet, and one marked 'build' is still being made. The page looks at its "play" address by itself,
   // and shows the Play button as soon as the game is there.
   giants: { play: 'https://maningue-nice-studios.github.io/giants-of-mozambique/', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique' },
   ponto: { play: 'https://maningue-nice-studios.github.io/ponto-final/', code: 'https://github.com/maningue-nice-studios/ponto-final' },
@@ -17,7 +17,7 @@ const LINKS = {
 
 const STATUS = {
   play:    { en: 'Ready to play',   pt: 'Já podes jogar' },
-  soon:    { en: 'Finished, online soon', pt: 'Pronto, online em breve' },
+  soon:    { en: 'Online soon',     pt: 'Online em breve' },
   build:   { en: 'Being built now', pt: 'Em construção' },
   idea:    { en: 'Still an idea',   pt: 'Ainda é uma ideia' },
   planned: { en: 'Planned',         pt: 'Planeado' },
@@ -33,7 +33,7 @@ const STREET = [
   { id: 'corvo', art: 'corvo.svg', edge: 'edge-pink.svg', status: 'play', name: { en: 'The crow game', pt: 'O jogo dos corvos' },
     alt: { en: 'A runner with a crow on their head carries a rubbish bag along the beach while more crows fly in.', pt: 'Alguém corre pela praia com um corvo na cabeça e um saco de lixo na mão, e chegam mais corvos.' },
     text: { en: 'On Avenida Marginal, the crows want your head for a nest. Clean the beach and they’ll leave you alone. Its name for now is “Corre, Corvo!”', pt: 'Na Avenida Marginal, os corvos querem fazer ninho na tua cabeça. Limpa a praia e eles deixam-te em paz. Por agora chama-se “Corre, Corvo!”' } },
-  { id: 'rolamentos', art: 'rolamentos.svg', edge: 'edge-dia.svg', status: 'build', name: 'Rolamentos',
+  { id: 'rolamentos', art: 'rolamentos.svg', edge: 'edge-dia.svg', status: 'soon', name: 'Rolamentos',
     alt: { en: 'A child races down a steep pavement on a plank with ball bearings for wheels, throwing sparks, while a mama jumps aside from her tomato stall.', pt: 'Uma criança desce um passeio inclinado numa tábua com rolamentos no lugar das rodas, a fazer faíscas, e uma mamã salta para o lado, junto à sua banca de tomate.' },
     text: { en: 'A plank, four old ball bearings and a steep pavement full of people selling things. Hold on tight!', pt: 'Uma tábua, quatro rolamentos velhos e um passeio a descer, cheio de gente a vender. Agarra-te bem!' } },
 ];
