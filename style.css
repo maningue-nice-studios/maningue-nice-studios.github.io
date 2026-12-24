@@ -80,10 +80,10 @@ article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 /* capulanas hanging at the market */
 .market{overflow-x:clip;background:var(--ink);color:var(--cream)}
 .market::before{background-image:url(art/edge-dia.svg)}
-.cloths{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);margin-top:46px;align-items:stretch}
-.cloths::before{content:"";position:absolute;left:-50vw;right:-50vw;top:-8px;height:7px;background:#a8602c}
+.cloths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:58px clamp(14px,1.8vw,26px);margin-top:46px;align-items:stretch}
+.cloth>div::before{content:"";position:absolute;left:-100vw;right:-100vw;top:-8px;height:7px;background:#a8602c}
 .cloth{position:relative;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);padding-bottom:58px;background-repeat:repeat-x;background-position:center bottom;background-size:auto 44px}
-.cloth::before,.cloth::after{content:"";position:absolute;top:-20px;width:14px;height:36px;border-radius:4px;background:var(--gold);border:3px solid var(--ink)}
+.cloth::before,.cloth::after{content:"";z-index:1;position:absolute;top:-20px;width:14px;height:36px;border-radius:4px;background:var(--gold);border:3px solid var(--ink)}
 .cloth::before{left:12%}.cloth::after{right:12%}
 .cloth>img{display:block;width:100%;aspect-ratio:640/460;border-bottom:5px solid var(--ink)}
 .cloth>div{padding:20px clamp(16px,1.8vw,26px) 24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
@@ -102,6 +102,8 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
 footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
 .end p{font-size:20px}
 
+@media(min-width:1081px){.cloth h3{font-size:clamp(24px,1.95vw,27px)}.cloth>div{padding-inline:18px}}
+@media(max-width:1080px){.cloths{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
   .hero nav>a{padding:10px 8px}
   .scene{margin-top:-6px}

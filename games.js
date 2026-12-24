@@ -3,12 +3,13 @@
 const LINKS = {
   studio: 'https://github.com/maningue-nice-studios',
   tofo: { play: 'https://nlauchande.github.io/giants-of-tofo/', code: 'https://github.com/nlauchande/giants-of-tofo' },
-  // A game marked 'soon' is finished but may not be online yet. The page looks at its "play" address by itself,
+  // A game marked 'soon' is finished but may not be online yet, and one marked 'build' is still being made. The page looks at its "play" address by itself,
   // and shows the Play button as soon as the game is there.
   giants: { play: 'https://maningue-nice-studios.github.io/giants-of-mozambique/', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique' },
   ponto: { play: 'https://maningue-nice-studios.github.io/ponto-final/', code: 'https://github.com/maningue-nice-studios/ponto-final' },
   tchova: { play: 'https://maningue-nice-studios.github.io/tchova-xita-duma-race/', code: 'https://github.com/maningue-nice-studios/tchova-xita-duma-race' },
   corvo: { play: 'https://maningue-nice-studios.github.io/crow-game/', code: 'https://github.com/maningue-nice-studios/crow-game' },
+  rolamentos: { play: 'https://maningue-nice-studios.github.io/rolamentos/', code: 'https://github.com/maningue-nice-studios/rolamentos' },
   cape: 'https://github.com/karischoonbee/overstrand_photography_sim',
   kari: 'https://github.com/karischoonbee',
   mabamba: 'https://github.com/soldierinwhite/mabamba',
@@ -32,6 +33,9 @@ const STREET = [
   { id: 'corvo', art: 'corvo.svg', edge: 'edge-pink.svg', status: 'play', name: { en: 'The crow game', pt: 'O jogo dos corvos' },
     alt: { en: 'A runner with a crow on their head carries a rubbish bag along the beach while more crows fly in.', pt: 'Alguém corre pela praia com um corvo na cabeça e um saco de lixo na mão, e chegam mais corvos.' },
     text: { en: 'On Avenida Marginal, the crows want your head for a nest. Clean the beach and they’ll leave you alone. Its name for now is “Corre, Corvo!”', pt: 'Na Avenida Marginal, os corvos querem fazer ninho na tua cabeça. Limpa a praia e eles deixam-te em paz. Por agora chama-se “Corre, Corvo!”' } },
+  { id: 'rolamentos', art: 'rolamentos.svg', edge: 'edge-dia.svg', status: 'build', name: 'Rolamentos',
+    alt: { en: 'A child races down a steep pavement on a plank with ball bearings for wheels, throwing sparks, while a mama jumps aside from her tomato stall.', pt: 'Uma criança desce um passeio inclinado numa tábua com rolamentos no lugar das rodas, a fazer faíscas, e uma mamã salta para o lado, junto à sua banca de tomate.' },
+    text: { en: 'A plank, four old ball bearings and a steep pavement full of people selling things. Hold on tight!', pt: 'Uma tábua, quatro rolamentos velhos e um passeio a descer, cheio de gente a vender. Agarra-te bem!' } },
 ];
 
 // Flights inside Giants of Mozambique. "place" is the flight's name in that game, so Play opens it directly.
