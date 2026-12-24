@@ -1,6 +1,18 @@
 # Maningue Nice Studios
 
+**▶ Visit the studio · Visita o estúdio: <https://maningue-nice-studios.github.io/>**
+
 Maningue Nice Studios is our household game studio. This is its home page: every game, how far along it is, where to play it, and who makes them. In English and Portuguese.
+
+## Play our games · Joga os nossos jogos
+
+- **Giants of Tofo:** <https://nlauchande.github.io/giants-of-tofo/>
+- **Giants of Mozambique:** <https://maningue-nice-studios.github.io/giants-of-mozambique/>
+- **Ponto Final:** <https://maningue-nice-studios.github.io/ponto-final/>
+- **Tchova Xita Duma Race!!:** <https://maningue-nice-studios.github.io/tchova-xita-duma-race/>
+- **Corre, Corvo!** (the crow game): <https://maningue-nice-studios.github.io/crow-game/>
+
+## The page itself
 
 It is plain HTML, CSS and JavaScript. There is nothing to build. To see it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
