@@ -15,12 +15,13 @@ Nearly everything you would want to change is in [`games.js`](games.js):
 
 ## The pictures
 
-The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, whale shark, people), `tools/draw.mjs` puts them into scenes, and `tools/ink.mjs` holds the colours. After a change:
+The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, whale shark, people), `tools/draw.mjs` puts them into scenes, `tools/team.mjs` draws the three of us, and `tools/ink.mjs` holds the colours. After a change:
 
 ```
 cd tools
 npm install
 node draw.mjs
+node team.mjs
 ```
 
 That writes the files in `art/` and the big picture inside `index.html`. The look comes from Mozambican capulanas: a round picture in a scalloped frame, lettering over it, and a patterned border.
