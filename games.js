@@ -59,10 +59,15 @@ const SHOUTS = ['Costa do Sol! Costa do Sol!', 'Já vamos sair!', 'Há lugar, h�
 // To announce a flight that isn't ready, leave out "place" and give "match", a pattern for the name it will have there, such as match: /quelimane/.
 // It says Planned until the game online has a flight that fits, and then gets its Play button by itself.
 const MORE_FLIGHTS = [
+  { match: /niassa|mecula|lugenda/, name: { en: 'Niassa Reserve', pt: 'Reserva do Niassa' } },
+  { match: /^ibo|quirimba/, name: { en: 'Ibo and the Quirimbas', pt: 'Ibo e as Quirimbas' } },
   { place: 'pemba', name: { en: 'Wimbe to Murrébuè', pt: 'Do Wimbe a Murrébuè' }, find: { en: 'Look for the kites', pt: 'Procura os kites' } },
   { place: 'nacala', name: { en: 'Nacala to Ilha de Moçambique', pt: 'De Nacala à Ilha de Moçambique' }, find: { en: 'Look for the old fort', pt: 'Procura a velha fortaleza' } },
   { place: 'chocas', name: 'Chocas Mar', find: { en: 'Look for the dhows', pt: 'Procura os daus' } },
+  { match: /guru|namuli|zambezia/, name: { en: 'Gurúè and Monte Namuli', pt: 'Gurúè e o Monte Namuli' } },
+  { match: /ca[hb]ora|bassa|songo|tete/, name: 'Cahora Bassa' },
   { place: 'gorongosa', name: 'Gorongosa', find: { en: 'Look for the lions', pt: 'Procura os leões' } },
+  { match: /chimanimani|binga|manica/, name: 'Chimanimani' },
   { place: 'pomene', name: { en: 'Massinga to Pomene', pt: 'De Massinga a Pomene' }, find: { en: 'Look for the manta ray', pt: 'Procura a manta' } },
   { place: 'inharrime', name: { en: 'Inharrime lagoons', pt: 'Lagoas de Inharrime' }, find: { en: 'Listen for the timbila', pt: 'Escuta a timbila' } },
   { place: 'chidenguele', name: { en: 'Xai-Xai to Chidenguele', pt: 'De Xai-Xai a Chidenguele' }, find: { en: 'Look for the hippos', pt: 'Procura os hipopótamos' } },
