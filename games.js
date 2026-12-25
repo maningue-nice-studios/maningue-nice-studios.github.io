@@ -59,7 +59,7 @@ const SHOUTS = ['Costa do Sol! Costa do Sol!', 'Já vamos sair!', 'Há lugar, h�
 // It says Planned until the game online has a flight that fits, and then gets its Play button by itself.
 const MORE_FLIGHTS = [
   { place: 'niassa', name: { en: 'Niassa Reserve', pt: 'Reserva do Niassa' }, find: { en: 'Look for the honey hunters', pt: 'Procura os caçadores de mel' } },
-  { match: /lago|lake|cobue|metangula|likoma/, name: { en: 'Lake Niassa', pt: 'Lago Niassa' } },
+  { place: 'lago', name: { en: 'Lake Niassa', pt: 'Lago Niassa' }, find: { en: 'Look for the cichlids and their sand nests', pt: 'Procura os ciclídeos e os ninhos de areia' } },
   { place: 'ibo', name: { en: 'Ibo and the Quirimbas', pt: 'Ibo e as Quirimbas' }, find: { en: 'Look for the star made of stone', pt: 'Procura a estrela de pedra' } },
   { place: 'pemba', name: { en: 'Wimbe to Murrébuè', pt: 'Do Wimbe a Murrébuè' }, find: { en: 'Look for the kites', pt: 'Procura os kites' } },
   { place: 'nacala', name: { en: 'Nacala to Ilha de Moçambique', pt: 'De Nacala à Ilha de Moçambique' }, find: { en: 'Look for the old fort', pt: 'Procura a velha fortaleza' } },
