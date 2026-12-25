@@ -20,7 +20,44 @@
     }).join('');
     $('#people').innerHTML = TEAM.map(p => `<li><img src="art/${p.art}" alt="" width="320" height="320"><h3>${p.name}</h3><p>${p.role[lang]}</p></li>`).join('');
     all('[data-l]').forEach(e => { e.href = link(e.dataset.l); });
+    $('#turns').innerHTML = turns.map(t => `<div class="turn"><p>${W.lead}</p><h2>${say(t.name, lang)}</h2><p>${t.line ? t.line[lang] : `${t.find[lang]} ${W.inGiants}.`}</p><a class="btn" href="${t.href}">${W.playNow}</a></div>`).join('');
+    $('#pick').setAttribute('aria-label', W.turns);
+    $('#pick').innerHTML = `<button type="button" id="stop"></button>` + turns.map((t, i) => `<button type="button" class="dot" data-i="${i}" aria-label="${say(t.name, lang)}"></button>`).join('');
+    show(now);
   }
+
+  // the big picture: the games and some of the giants take turns
+  const turns = TURNS.map(t => {
+    const g = STREET.find(x => x.id === t.id), f = g || [...FLIGHTS, ...MORE_FLIGHTS].find(x => x.place === t.id);
+    return { ...t, name: f.name, find: f.find || f.animal, href: g ? link(t.id + '.play') : `${link('giants.play')}?place=${t.id}` };
+  });
+  const LONG = 7000; // how long each one stays, in thousandths of a second
+  let now = 0, going = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, held = false, clock;
+  try { now = (+localStorage.getItem('mns-turn') || 0) % turns.length; localStorage.setItem('mns-turn', now + 1); } catch { /* always the first, then */ }
+  function show(i) {
+    now = (i + turns.length) % turns.length;
+    const id = turns[now].id, W = WORDS[lang];
+    for (const a of all('.act')) {
+      const was = a.classList.contains('on'), on = a.dataset.on.split(' ').includes(id);
+      if (on && !was) { a.classList.remove('gone'); a.getBoundingClientRect(); a.classList.add('on'); } // back to the right-hand side first, then in
+      else if (was && !on) a.classList.replace('on', 'gone');
+    }
+    all('.turn').forEach((t, k) => t.classList.toggle('on', k === now));
+    all('.dot').forEach((d, k) => d.setAttribute('aria-current', k === now));
+    $('#stop').className = going ? 'going' : ''; $('#stop').setAttribute('aria-label', going ? W.stop : W.start);
+    clearTimeout(clock); if (going && seen && !held && !document.hidden) clock = setTimeout(() => show(now + 1), LONG);
+  }
+  function choose(i) { going = false; $('#turns').setAttribute('aria-live', 'polite'); show(i); }
+  $('#pick').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'stop') { going = !going; $('#turns').removeAttribute('aria-live'); show(going ? now + 1 : now); } else choose(+b.dataset.i);
+  });
+  const hold = v => { held = v; show(now); }; // it waits while someone reads or is about to press
+  $('#lead').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); }); $('#lead').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+  document.addEventListener('visibilitychange', () => show(now));
+  let x0, y0; $('.scene').addEventListener('touchstart', e => { [x0, y0] = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  $('.scene').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) choose(now + (dx < 0 ? 1 : -1)); });
+
   for (const l of ['pt', 'en']) $('#lang-' + l).addEventListener('click', () => { lang = l; try { localStorage.setItem('mns-lang', l); } catch { /* fine */ } draw(); });
   draw();
 
@@ -56,5 +93,5 @@
   // the sun and the moon take turns
   all('.sun').forEach(s => s.addEventListener('click', () => $('.hero').classList.toggle('night')));
   // things only move while you can see them
-  new IntersectionObserver(([e]) => $('.hero').classList.toggle('run', e.isIntersecting)).observe($('.scene'));
+  new IntersectionObserver(([e]) => { $('.hero').classList.toggle('run', e.isIntersecting); if (seen !== e.isIntersecting) { seen = e.isIntersecting; show(now); } }).observe($('.scene'));
 }

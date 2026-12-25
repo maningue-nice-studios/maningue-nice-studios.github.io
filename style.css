@@ -33,7 +33,7 @@ h3{font-size:clamp(25px,3vw,36px);line-height:1.12}
 .lang button{min-width:48px;height:44px;border:0;background:none;color:var(--ink);font:700 16px var(--body);cursor:pointer}
 .lang [aria-pressed=true]{background:var(--ink);color:var(--gold)}
 .scene{position:relative;margin-top:-34px}
-.scene svg{display:block;margin:auto;overflow:visible;width:min(100%,calc((100svh - 128px)*1.757));min-width:min(100%,900px)}
+.scene svg{display:block;margin:auto;overflow:visible;width:min(100%,calc((100svh - 178px)*1.757));min-width:min(100%,900px)}
 .scene .tall{display:none}
 .scene .sky{fill:var(--sky)}.scene .rays{fill:var(--rays)}.scene .water{fill:var(--water)}.scene .road{fill:var(--road)}
 .sky,.water,.road,.rays{transition:fill .5s}
@@ -44,25 +44,46 @@ h3{font-size:clamp(25px,3vw,36px);line-height:1.12}
 .hide-until{position:absolute;left:50%;bottom:10px;opacity:0;pointer-events:none;font:700 17px var(--body);padding:8px 16px}.hide-until:focus-visible{opacity:1}
 #shout{position:absolute;left:50%;top:0;padding:8px 18px 10px;border:4px solid var(--ink);border-radius:18px 18px 18px 4px;background:#fff;font:400 clamp(17px,2vw,26px)/1.2 var(--head);white-space:nowrap;opacity:0;transform:translate(-50%,-100%) scale(.6);transform-origin:20% 100%;pointer-events:none}
 #shout.on{opacity:1;transform:translate(-50%,-100%);transition:transform .18s cubic-bezier(.3,1.8,.6,1)}
-.lead{position:relative;display:flex;gap:14px 40px;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);padding:20px max(4vw,18px) 26px}
-.lead .btn{flex:none}.lead strong{display:block;font:400 clamp(20px,2.1vw,27px)/1.25 var(--head);color:#fff}
-.lead .btn{box-shadow:0 6px 0 #000}
+/* the games and the giants take turns: "drive" comes in from the right and leaves to the left, "fade" just appears */
+.act{visibility:hidden}.act.on{visibility:visible}
+.act:not(.on) *{animation-play-state:paused!important}
+.fade{opacity:0;transition:opacity .5s,visibility 0s .5s}.fade.on{opacity:1;transition:opacity .5s}
+@media(prefers-reduced-motion:no-preference){
+  .drive{transform:translateX(1500px)}.drive.on{transform:none;transition:transform 1.3s cubic-bezier(.16,.84,.36,1)}
+  .drive.gone{transform:translateX(-1500px);visibility:hidden;transition:transform 1.1s cubic-bezier(.6,0,.9,.5),visibility 0s 1.1s}
+}
+.grass{fill:#a9cf4a}.beach{fill:#f3c67c}.grass,.beach{transition:fill .5s}
+.night .grass{fill:#4d7a52}.night .beach{fill:#a98a7c}
+.lead{position:relative;background:var(--ink);color:var(--cream);padding:16px max(4vw,18px) 14px}
+.turns{display:grid;max-width:1160px;margin:auto}
+.turn{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center;align-content:start;visibility:hidden;opacity:0}
+.turn.on{visibility:visible;opacity:1;transition:opacity .4s .15s}
+.turn>*{grid-column:1}.turn h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;color:#fff;margin:1px 0}
+.turn .btn{grid-area:1/2/4/3;min-width:170px;box-shadow:0 6px 0 #000}
+.pick{display:flex;width:100%;justify-content:center;align-items:center;max-width:1160px;margin:6px auto 0}
+.pick button{flex:0 1 34px;min-width:24px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pick button:focus-visible{outline-color:var(--gold);box-shadow:none}
+.dot::before{content:"";width:14px;height:14px;border-radius:50%;background:#8b7a99;transition:transform .2s}
+.dot:hover::before{background:var(--cream)}.dot[aria-current=true]::before{background:var(--gold);transform:scale(1.35)}
+.pick #stop{flex:none;width:44px;margin-right:4px}
+#stop::before{content:"";width:0;height:0;border:9px solid transparent;border-left:15px solid var(--cream);border-right:0}
+#stop.going::before{width:15px;height:17px;border:solid var(--cream);border-width:0 5px}
 
 /* turquoise cloth */
 section,footer{position:relative;padding-block:clamp(84px,9vw,120px) clamp(56px,6vw,88px)}
 section::before,footer::before{content:"";position:absolute;inset:0 0 auto;height:46px;background:url(art/edge-road.svg) center/auto 46px repeat-x}
 .sea{background:var(--sea) url(art/print-sea.svg) center top}
 .sea h2{color:#fff}.sea>.wrap>.sub,.pinkband .sub{font-weight:700}
-.tofo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:28px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:28px}
 .round{position:relative;display:block;aspect-ratio:1;border-radius:50%}
-.round .photo{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;object-position:26% 50%;border-radius:50%}
+.round .photo{position:absolute;inset:7%;width:86%;height:86%;object-fit:cover;object-position:36% 50%;border-radius:50%}
 .round .ring{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:radial-gradient(circle,#0000 42.6%,#000 42.9%);mask:radial-gradient(circle closest-side,#0000 86%,#000 86.4%)}
 article{background:var(--cream);border:5px solid var(--ink);border-radius:26px;padding:clamp(20px,2.6vw,36px)}
 article h3{font-size:clamp(32px,4.2vw,50px);margin:16px 0 10px}
 .board{display:inline-block;padding:5px 14px 8px;border:4px solid var(--ink);border-radius:9px;font-size:17px;line-height:1.2;background:#fff;color:var(--ink)}
 .board.play{background:var(--red);color:#fff}.board.soon{background:#c6e36b}.board.build{background:var(--gold)}.board.idea{background:#fff}.board.planned{background:var(--cream)}
 .go{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 26px}
-.more{justify-content:center;margin:34px 0 0}
+.tell{font-size:clamp(19px,1.7vw,23px);margin-top:18px}
 .credit{font-size:16px}
 article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 .credit a{font-weight:700}
@@ -77,7 +98,7 @@ article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 .flights .board{margin-top:10px;color:var(--ink);font-weight:400}
 .flights .board.play{color:#fff}
 
-/* flights to come: stops along one dashed line, north to south */
+/* the other flights: stops along one dashed line, north to south */
 .path{position:relative;margin-top:6px}
 .path>img{display:block;width:150px;margin-bottom:6px}
 .path ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px;margin:0;padding:0;list-style:none}
@@ -119,8 +140,9 @@ footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
 @media(max-width:760px){
   .hero nav>a{padding:10px 8px}
   .scene{margin-top:-6px}
-  .lead{flex-wrap:wrap;justify-content:flex-start}.lead .btn{width:100%}
-  .tofo{grid-template-columns:minmax(0,1fr)}
+  .lead{display:flex;flex-direction:column;padding-top:4px}.pick{order:-1;margin-top:0}.turn>p:first-child{font-size:15px;margin-bottom:4px}
+  .turn{align-items:start;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}.turn .btn{grid-area:auto;margin:10px 0 6px;width:100%}
+  .intro{grid-template-columns:minmax(0,1fr)}
   .round{width:min(100%,430px);margin:auto}
   article{margin-inline:-4px}
   .go .btn{flex:1 1 auto}.cloth .go{width:100%}
@@ -139,7 +161,7 @@ footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
   .team img{grid-row:1/3}.team h3{align-self:end;margin:0;font-size:clamp(24px,7.4vw,36px)}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:600px){.scene .wide{display:none}.scene .tall{display:block;width:min(100%,calc((100svh - 236px)*.591));min-width:min(100%,320px)}}
+@media(max-width:600px){.scene .wide{display:none}.scene .tall{display:block;width:min(100%,calc((100svh - 320px)*.591));min-width:min(100%,320px)}}
 @media(prefers-reduced-motion:no-preference){
   .run .spin{animation:spin .9s linear infinite}.run .dash{animation:dash 1.1s linear infinite}.run .tall .dash{animation-name:dash2}
   .run .idle{animation:idle .34s ease-in-out infinite alternate}.run .jolt{animation:idle .5s ease-in-out infinite alternate}

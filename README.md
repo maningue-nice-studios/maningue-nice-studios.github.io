@@ -25,11 +25,12 @@ Nearly everything you would want to change is in [`games.js`](games.js):
 - **How far a game is:** set its `status` to `play`, `soon`, `build`, `idea` or `planned`. With `soon` or `build`, the page checks the game's address by itself and shows the Play button once the game is online.
 - **A flight in Giants of Mozambique:** `FLIGHTS` has the ones with a picture, and `MORE_FLIGHTS` the others, from north to south. A flight without a `place` says Planned, and gets its Play button by itself once the game online has it.
 - **The words:** each one is there twice, in English (`en`) and Portuguese (`pt`).
+- **Who takes turns in the big picture at the top:** `TURNS`. The games and some of the giants follow each other, seven seconds each (`LONG` in `site.js`). A new one also needs a drawing in `tools/draw.mjs`, marked with its name.
 - **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
 
 ## The pictures
 
-The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, whale shark, people), `tools/draw.mjs` puts them into scenes, `tools/team.mjs` draws the three of us, and `tools/ink.mjs` holds the colours. After a change:
+The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, lion, dugong, elephant, turtle, people), `tools/draw.mjs` puts them into scenes, `tools/team.mjs` draws the three of us, and `tools/ink.mjs` holds the colours. After a change:
 
 ```
 cd tools
@@ -42,8 +43,8 @@ That writes the files in `art/` and the big picture inside `index.html`. The loo
 
 ## Credits
 
-- **Giants of Tofo** is built on [Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee), which is based on [Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite).
-- The four photographs in `art/` are screenshots of Giants of Tofo. Its satellite pictures contain modified Copernicus Sentinel data 2026. All its sources are listed in [its read-me](https://github.com/nlauchande/giants-of-tofo#readme).
+- **Giants of Mozambique** grew out of Giants of Tofo, which is built on [Cape of Good Shots](https://github.com/karischoonbee/overstrand_photography_sim) by [karischoonbee](https://github.com/karischoonbee), which is based on [Mabamba](https://github.com/soldierinwhite/mabamba) by [soldierinwhite](https://github.com/soldierinwhite).
+- The four photographs in `art/` are screenshots of Giants of Mozambique. Its satellite pictures contain modified Copernicus Sentinel data 2026. All its sources are listed in [its read-me](https://github.com/maningue-nice-studios/giants-of-mozambique#readme).
 - Lettering: Rammetto One and Andika, both under the SIL Open Font License, cut down to the letters the page needs. The licences are in `fonts/`.
 
 Made with [Claude Code](https://claude.com/claude-code).

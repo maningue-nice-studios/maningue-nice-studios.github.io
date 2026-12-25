@@ -2,7 +2,6 @@
 // To change a link, change it once in LINKS. To move a game on, change its "status" to one of the names in STATUS.
 const LINKS = {
   studio: 'https://github.com/maningue-nice-studios',
-  tofo: { play: 'https://nlauchande.github.io/giants-of-tofo/', code: 'https://github.com/nlauchande/giants-of-tofo' },
   // A game marked 'soon' can be played but may not be online yet, and one marked 'build' is still being made. The page looks at its "play" address by itself,
   // and shows the Play button as soon as the game is there.
   giants: { play: 'https://maningue-nice-studios.github.io/giants-of-mozambique/', code: 'https://github.com/maningue-nice-studios/giants-of-mozambique' },
@@ -59,15 +58,16 @@ const SHOUTS = ['Costa do Sol! Costa do Sol!', 'Já vamos sair!', 'Há lugar, h�
 // To announce a flight that isn't ready, leave out "place" and give "match", a pattern for the name it will have there, such as match: /quelimane/.
 // It says Planned until the game online has a flight that fits, and then gets its Play button by itself.
 const MORE_FLIGHTS = [
-  { match: /niassa|mecula|lugenda/, name: { en: 'Niassa Reserve', pt: 'Reserva do Niassa' } },
-  { match: /^ibo|quirimba/, name: { en: 'Ibo and the Quirimbas', pt: 'Ibo e as Quirimbas' } },
+  { place: 'niassa', name: { en: 'Niassa Reserve', pt: 'Reserva do Niassa' }, find: { en: 'Look for the honey hunters', pt: 'Procura os caçadores de mel' } },
+  { match: /lago|lake|cobue|metangula|likoma/, name: { en: 'Lake Niassa', pt: 'Lago Niassa' } },
+  { place: 'ibo', name: { en: 'Ibo and the Quirimbas', pt: 'Ibo e as Quirimbas' }, find: { en: 'Look for the star made of stone', pt: 'Procura a estrela de pedra' } },
   { place: 'pemba', name: { en: 'Wimbe to Murrébuè', pt: 'Do Wimbe a Murrébuè' }, find: { en: 'Look for the kites', pt: 'Procura os kites' } },
   { place: 'nacala', name: { en: 'Nacala to Ilha de Moçambique', pt: 'De Nacala à Ilha de Moçambique' }, find: { en: 'Look for the old fort', pt: 'Procura a velha fortaleza' } },
   { place: 'chocas', name: 'Chocas Mar', find: { en: 'Look for the dhows', pt: 'Procura os daus' } },
-  { match: /guru|namuli|zambezia/, name: { en: 'Gurúè and Monte Namuli', pt: 'Gurúè e o Monte Namuli' } },
-  { match: /ca[hb]ora|bassa|songo|tete/, name: 'Cahora Bassa' },
+  { place: 'gurue', name: { en: 'Gurúè and Monte Namuli', pt: 'Gurúè e o Monte Namuli' }, find: { en: 'Look for the tea pickers', pt: 'Procura quem apanha o chá' } },
+  { place: 'cahora', name: 'Cahora Bassa', find: { en: 'Look for the great dam', pt: 'Procura a grande barragem' } },
   { place: 'gorongosa', name: 'Gorongosa', find: { en: 'Look for the lions', pt: 'Procura os leões' } },
-  { match: /chimanimani|binga|manica/, name: 'Chimanimani' },
+  { place: 'chimanimani', name: 'Chimanimani', find: { en: 'Look for the people on the summit', pt: 'Procura as pessoas no cimo' } },
   { place: 'pomene', name: { en: 'Massinga to Pomene', pt: 'De Massinga a Pomene' }, find: { en: 'Look for the manta ray', pt: 'Procura a manta' } },
   { place: 'inharrime', name: { en: 'Inharrime lagoons', pt: 'Lagoas de Inharrime' }, find: { en: 'Listen for the timbila', pt: 'Escuta a timbila' } },
   { place: 'chidenguele', name: { en: 'Xai-Xai to Chidenguele', pt: 'De Xai-Xai a Chidenguele' }, find: { en: 'Look for the hippos', pt: 'Procura os hipopótamos' } },
@@ -75,25 +75,38 @@ const MORE_FLIGHTS = [
   { place: 'ouro', name: { en: 'Ponta do Ouro to Santa Maria', pt: 'Da Ponta do Ouro a Santa Maria' }, find: { en: 'Look for the dolphins', pt: 'Procura os golfinhos' } },
 ];
 
+// Who takes turns in the big picture at the top, in this order. "id" is a game from STREET or a flight from FLIGHTS or MORE_FLIGHTS.
+// The pictures are in tools/draw.mjs. A game brings its own line, and a flight says what to look for.
+const TURNS = [
+  { id: 'vilankulo' },
+  { id: 'ponto', line: { en: 'Run back with the bread before the light turns green. Press the chapa to honk!', pt: 'Volta com o pão antes que o sinal fique verde. Carrega na chapa para buzinar!' } },
+  { id: 'gorongosa' },
+  { id: 'tchova', line: { en: 'Race your coconuts between the cars.', pt: 'Corre com os teus cocos pelo meio dos carros.' } },
+  { id: 'inhaca' },
+  { id: 'corvo', line: { en: 'Clean the beach before the crows nest on your head.', pt: 'Limpa a praia antes que os corvos façam ninho na tua cabeça.' } },
+  { id: 'bilene' },
+  { id: 'rolamentos', line: { en: 'Race down a busy pavement on four old ball bearings.', pt: 'Desce um passeio cheio de gente em quatro rolamentos velhos.' } },
+];
+
 // The rest of the words. Each key matches a data-t or data-h in index.html.
 const WORDS = {
   en: {
     navGames: 'Games', navTeam: 'Team', navThanks: 'Thanks',
-    lead: 'We make games set in real places in Mozambique.', play: 'Play Giants of Tofo', tapHint: 'Press the chapa. Then press the sun.',
+    lead: 'We make games set in real places in Mozambique.', inGiants: 'in Giants of Mozambique', turns: 'Choose what the big picture shows', stop: 'Stop the pictures', start: 'Start the pictures',
     giants: 'Giants of Mozambique', giantsText: 'Fly low over Mozambique with a long lens and find the giants who live there.',
-    tofoText: 'Tia Celeste flies the plane and you work the camera. Find the whale shark first, then dolphins, flamingos and horses on the beach. There are 23 things to photograph.', playNow: 'Play', code: 'On GitHub',
+    giantsTell: 'Tia Celeste flies the plane and you work the camera. Take off over islands, rivers, mountains and wild bush, from the Niassa Reserve to Ponta do Ouro.', playNow: 'Play', code: 'On GitHub',
     kari: 'Built on <a data-l="cape">Cape of Good Shots</a> by <a data-l="kari">karischoonbee</a>, which grew from <a data-l="mabamba">Mabamba</a> by soldierinwhite. Play those too!',
-    next: 'More flights', north: 'Even more flights, from north to south', street: 'Maputo street games', streetText: 'Quick, funny runs through the city.',
+    next: 'Pick a flight', north: 'More flights, from north to south', street: 'Maputo street games', streetText: 'Quick, funny runs through the city.',
     team: 'Who makes them', teamText: 'Maningue Nice Studios is our household game studio.', thanks: 'Thank you, Kari', thanksText: 'Our first game exists because Kari shared Cape of Good Shots with everyone. We shared ours too, so anyone can learn from it.',
     all: 'Our studio on GitHub', maningue: '“Maningue nice” is what you say in Mozambique when something is very, very nice.',
   },
   pt: {
     navGames: 'Jogos', navTeam: 'Equipa', navThanks: 'Obrigado',
-    lead: 'Jogos que se passam em lugares reais de Moçambique.', play: 'Jogar Giants of Tofo', tapHint: 'Carrega na chapa. Depois carrega no sol.',
+    lead: 'Jogos que se passam em lugares reais de Moçambique.', inGiants: 'em Giants of Mozambique', turns: 'Escolhe o que a imagem grande mostra', stop: 'Parar as imagens', start: 'Pôr as imagens a andar',
     giants: 'Giants of Mozambique', giantsText: 'Voa baixinho sobre Moçambique com uma grande lente e encontra os gigantes que lá vivem.',
-    tofoText: 'A Tia Celeste pilota o avião e tu tratas da câmara. Encontra primeiro o tubarão-baleia, depois golfinhos, flamingos e cavalos na praia. Há 23 coisas para fotografar.', playNow: 'Jogar', code: 'No GitHub',
+    giantsTell: 'A Tia Celeste pilota o avião e tu tratas da câmara. Descola sobre ilhas, rios, montanhas e mato, da Reserva do Niassa à Ponta do Ouro.', playNow: 'Jogar', code: 'No GitHub',
     kari: 'Feito a partir de <a data-l="cape">Cape of Good Shots</a>, de <a data-l="kari">karischoonbee</a>, que nasceu de <a data-l="mabamba">Mabamba</a>, de soldierinwhite. Joga esses também!',
-    next: 'Mais voos', north: 'Ainda mais voos, de norte a sul', street: 'Jogos de rua de Maputo', streetText: 'Corridas rápidas e divertidas pela cidade.',
+    next: 'Escolhe um voo', north: 'Mais voos, de norte a sul', street: 'Jogos de rua de Maputo', streetText: 'Corridas rápidas e divertidas pela cidade.',
     team: 'Quem os faz', teamText: 'A Maningue Nice Studios é o estúdio de jogos cá de casa.', thanks: 'Obrigado, Kari', thanksText: 'O nosso primeiro jogo existe porque Kari partilhou Cape of Good Shots com toda a gente. Nós também partilhámos o nosso, para que todos possam aprender com ele.',
     all: 'O nosso estúdio no GitHub', maningue: '“Maningue nice” é o que se diz em Moçambique quando uma coisa é mesmo muito boa.',
   },
