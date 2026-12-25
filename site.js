@@ -13,7 +13,7 @@
     all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
     $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a></p>` : ''}</li>`).join('');
-    $('#planned').innerHTML = PLANNED.map(f => `<li><h4>${say(f.name, lang)}${f.place && f.animal ? `<span>${f.animal[lang]}</span>` : ''}</h4>${f.place ? `<a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a>` : `<p>${STATUS.planned[lang]}</p>`}</li>`).join('');
+    $('#planned').innerHTML = MORE_FLIGHTS.map(f => `<li><h4>${say(f.name, lang)}${f.place && f.find ? `<span>${f.find[lang]}</span>` : ''}</h4>${f.place ? `<a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a>` : `<p>${STATUS.planned[lang]}</p>`}</li>`).join('');
     $('#street').innerHTML = STREET.map(g => {
       const { play, code } = LINKS[g.id], go = (play && g.status === 'play' ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code && g.status !== 'build' ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
       return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
@@ -28,11 +28,11 @@
   for (const g of STREET) if (g.status !== 'play' && link(g.id + '.play')) fetch(link(g.id + '.play'), { cache: 'no-cache' })
     .then(r => r.ok ? r.text() : 'Jekyll').then(t => { if (!/jekyll/i.test(t)) { g.status = 'play'; draw(); } }) // GitHub shows the read-me, made with Jekyll, when it serves the wrong folder
     .catch(() => { /* not there yet */ });
-  // and a flight gets its button once the game's own list of flights has it
-  fetch(link('giants.play') + 'js/which.js', { cache: 'no-cache' })
-    .then(r => r.ok ? r.text() : '').then(t => { const list = /FLIGHTS\s*=\s*\[([^\]]*)\]/.exec(t)?.[1] || ''; const ids = [...list.matchAll(/'([^']+)'/g)].map(m => m[1]);
+  // and a flight gets its button once the game's own list of flights has it. The list is loaded, not read as text, so it may be written in any way
+  if (FLIGHTS.some(f => f.status !== 'play') || MORE_FLIGHTS.some(f => !f.place)) import(link('giants.play') + 'js/which.js')
+    .then(({ FLIGHTS: ids }) => {
       for (const f of FLIGHTS) if (ids.includes(f.place)) f.status = 'play';
-      for (const f of PLANNED) f.place = ids.find(id => f.match.test(id));
+      for (const f of MORE_FLIGHTS) f.place = f.place || ids.find(id => f.match.test(id));
       draw(); })
     .catch(() => { /* not there yet */ });
 
