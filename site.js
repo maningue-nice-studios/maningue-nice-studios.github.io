@@ -10,6 +10,7 @@
     document.documentElement.lang = lang;
     all('[data-t]').forEach(e => { e.textContent = W[e.dataset.t]; });
     all('[data-h]').forEach(e => { e.innerHTML = W[e.dataset.h]; });
+    all('img[data-pt]').forEach(e => { e.dataset.en ??= e.alt; e.alt = e.dataset[lang]; });
     all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
     $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a></p>` : ''}</li>`).join('');
