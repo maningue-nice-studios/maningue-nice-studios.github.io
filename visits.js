@@ -2,7 +2,7 @@
 // Every game loads this one file, so the name below is the only thing to fill in, for the page and all the games together.
 // It is the first part of the GoatCounter address: for https://example.goatcounter.com write 'example'. While it is empty, nothing is loaded or sent.
 (function () {
-  const SITE = '';
+  const SITE = 'maningue-nice-studios';
 
   // Only the real web address counts: not a copy on someone's computer, and not somebody else's version of a game.
   if (!SITE || location.hostname !== 'maningue-nice-studios.github.io') return;
