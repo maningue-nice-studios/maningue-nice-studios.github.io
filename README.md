@@ -23,9 +23,10 @@ Nearly everything you would want to change is in [`games.js`](games.js):
 
 - **A link:** `LINKS`, at the top. Each game has a `play` and a `code` address.
 - **How far a game is:** set its `status` to `play`, `soon`, `build`, `idea` or `planned`. With `soon` or `build`, the page checks the game's address by itself and shows the Play button once the game is online.
+- **How to play:** each street game has a `how`, and Giants of Mozambique has `GIANTS_HOW`. `touch` shows on phones and tablets, `keys` on computers. If a game's controls change, change them here too.
 - **A flight in Giants of Mozambique:** `FLIGHTS` has the ones with a picture, and `MORE_FLIGHTS` the others, from north to south. A flight without a `place` says Planned, and gets its Play button by itself once the game online has it.
 - **The words:** each one is there twice, in English (`en`) and Portuguese (`pt`).
-- **Who takes turns in the big picture at the top:** `TURNS`. The games and some of the giants follow each other, seven seconds each (`LONG` in `site.js`). A new one also needs a drawing in `tools/draw.mjs`, marked with its name.
+- **Who takes turns in the big picture at the top:** `TURNS`. The games and some of the giants follow each other, seven seconds each (`LONG` in `site.js`). They stop at the first touch. A new one also needs a drawing in `tools/draw.mjs`, marked with its name.
 - **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
 
 ## Counting visits

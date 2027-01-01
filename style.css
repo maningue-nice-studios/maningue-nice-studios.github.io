@@ -81,9 +81,11 @@ section::before,footer::before{content:"";position:absolute;inset:0 0 auto;heigh
 article{background:var(--cream);border:5px solid var(--ink);border-radius:26px;padding:clamp(20px,2.6vw,36px)}
 article h3{font-size:clamp(32px,4.2vw,50px);margin:16px 0 10px}
 .board{display:inline-block;padding:5px 14px 8px;border:4px solid var(--ink);border-radius:9px;font-size:17px;line-height:1.2;background:#fff;color:var(--ink)}
-.board.play{background:var(--red);color:#fff}.board.soon{background:#c6e36b}.board.build{background:var(--gold)}.board.idea{background:#fff}.board.planned{background:var(--cream)}
+.board.soon{background:#c6e36b}.board.build{background:var(--gold)}.board.idea{background:#fff}.board.planned{background:var(--cream)}
 .go{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 26px}
-.tell{font-size:clamp(19px,1.7vw,23px);margin-top:18px}
+.tell{font-size:clamp(19px,1.7vw,23px)}
+.how{margin-top:14px}.how .touch{display:none}
+@media(pointer:coarse){.how .touch{display:inline}.how .keys{display:none}}
 .credit{font-size:16px}
 article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 .credit a{font-weight:700}
@@ -96,7 +98,6 @@ article .credit{border-top:4px dotted var(--ink);padding-top:14px}
 .flights p{font-weight:700}
 .flights .go{justify-content:center;margin:14px 0 0}
 .flights .board{margin-top:10px;color:var(--ink);font-weight:400}
-.flights .board.play{color:#fff}
 
 /* the other flights: stops along one dashed line, north to south */
 .path{position:relative;margin-top:6px}
@@ -140,7 +141,7 @@ footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
 @media(max-width:760px){
   .hero nav>a{padding:10px 8px}
   .scene{margin-top:-6px}
-  .lead{display:flex;flex-direction:column;padding-top:4px}.pick{order:-1;margin-top:0}.turn>p:first-child{font-size:15px;margin-bottom:4px}
+  .lead{display:flex;flex-direction:column;padding-top:4px}.turn>p:first-child{font-size:15px;margin-bottom:4px}
   .turn{align-items:start;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}.turn .btn{grid-area:auto;margin:10px 0 6px;width:100%}
   .intro{grid-template-columns:minmax(0,1fr)}
   .round{width:min(100%,430px);margin:auto}
@@ -161,7 +162,13 @@ footer h2{margin-bottom:14px}footer p{margin-bottom:14px;max-width:36em}
   .team img{grid-row:1/3}.team h3{align-self:end;margin:0;font-size:clamp(24px,7.4vw,36px)}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:600px){.scene .wide{display:none}.scene .tall{display:block;width:min(100%,calc((100svh - 320px)*.591));min-width:min(100%,320px)}}
+/* on a phone the picture gives way, so that Play is on the first screen: less sky above the name, less road below the chapa */
+@media(max-width:600px){
+  .scene{--w:clamp(170px,calc((100svh - 300px)*.684),100vw);margin:calc(var(--w)*-.1) 0 calc(var(--w)*-.13)}
+  .scene .wide{display:none}.scene .tall{display:block;width:var(--w);min-width:0}
+  .hide-until{bottom:60px}
+  @media(max-height:600px){.scene{--w:clamp(170px,calc((100svh - 230px)*.684),100vw)}.turn>p:first-child{display:none}}
+}
 @media(prefers-reduced-motion:no-preference){
   .run .spin{animation:spin .9s linear infinite}.run .dash{animation:dash 1.1s linear infinite}.run .tall .dash{animation-name:dash2}
   .run .idle{animation:idle .34s ease-in-out infinite alternate}.run .jolt{animation:idle .5s ease-in-out infinite alternate}
