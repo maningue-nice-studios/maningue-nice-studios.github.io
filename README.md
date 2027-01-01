@@ -28,6 +28,14 @@ Nearly everything you would want to change is in [`games.js`](games.js):
 - **Who takes turns in the big picture at the top:** `TURNS`. The games and some of the giants follow each other, seven seconds each (`LONG` in `site.js`). A new one also needs a drawing in `tools/draw.mjs`, marked with its name.
 - **What the cobrador shouts:** `SHOUTS`. Press the chapa to hear the horn.
 
+## Counting visits
+
+[`visits.js`](visits.js) counts visits to this page and to all the games with [GoatCounter](https://www.goatcounter.com): how many people come, from where, who presses play and who plays to the end. There are no cookies, GoatCounter keeps no IP addresses, and no name a player types is ever sent.
+
+- **To switch it on:** write the name of the GoatCounter site in `SITE`, at the top of `visits.js`. The games load this same file, so that is the only place. While it is empty, nothing is sent.
+- **To leave yourself out:** open the page once with `#toggle-goatcounter` at the end of the address, in each browser you use. Doing it again counts you again.
+- **To see which shared link people used:** add `?ref=` and a word to it, such as `?ref=whatsapp`.
+
 ## The pictures
 
 The drawings are made by code. `tools/cast.mjs` holds the characters (chapa, tchova, crow, plane, lion, dugong, elephant, turtle, people), `tools/draw.mjs` puts them into scenes, `tools/team.mjs` draws the three of us, and `tools/ink.mjs` holds the colours. After a change:
