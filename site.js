@@ -6,18 +6,19 @@
   try { lang = localStorage.getItem('mns-lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en'); } catch { /* private window */ }
 
   function draw() {
-    const W = WORDS[lang], board = s => `<p class="board ${s}">${STATUS[s][lang]}</p>`;
+    const W = WORDS[lang], board = s => s === 'play' ? '' : `<p class="board ${s}">${STATUS[s][lang]}</p>`,
+      how = h => `<b>${W.how}</b> <span class="touch">${h.touch[lang]}</span><span class="keys">${h.keys[lang]}</span>`;
     document.documentElement.lang = lang;
     all('[data-t]').forEach(e => { e.textContent = W[e.dataset.t]; });
     all('[data-h]').forEach(e => { e.innerHTML = W[e.dataset.h]; });
     all('img[data-pt]').forEach(e => { e.dataset.en ??= e.alt; e.alt = e.dataset[lang]; });
-    all('[data-s]').forEach(e => { e.textContent = STATUS[e.dataset.s][lang]; });
+    $('#giants-how').innerHTML = how(GIANTS_HOW);
     for (const l of ['pt', 'en']) $('#lang-' + l).setAttribute('aria-pressed', l === lang);
     $('#flights').innerHTML = FLIGHTS.map(f => `<li><img src="art/${f.art}" alt="" width="320" height="320"><h4>${say(f.name, lang)}</h4><p>${f.animal[lang]}</p>${board(f.status)}${f.status === 'play' ? `<p class="go"><a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a></p>` : ''}</li>`).join('');
     $('#planned').innerHTML = MORE_FLIGHTS.map(f => `<li><h4>${say(f.name, lang)}${f.place && f.find ? `<span>${f.find[lang]}</span>` : ''}</h4>${f.place ? `<a class="btn" href="${link('giants.play')}?place=${f.place}">${W.playNow}</a>` : `<p>${STATUS.planned[lang]}</p>`}</li>`).join('');
     $('#street').innerHTML = STREET.map(g => {
       const { play, code } = LINKS[g.id], go = (play && g.status === 'play' ? `<a class="btn" href="${play}">${W.playNow}</a>` : '') + (code && g.status !== 'build' ? `<a class="btn plain" href="${code}">${W.code}</a>` : '');
-      return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
+      return `<div class="cloth" id="${g.id}" style="background-image:url(art/${g.edge})"><img src="art/${g.art}" alt="${g.alt[lang]}" width="640" height="460"><div>${board(g.status)}<h3>${say(g.name, lang)}</h3><p>${g.text[lang]}</p><p class="how">${how(g.how)}</p>${go ? `<p class="go">${go}</p>` : ''}</div></div>`;
     }).join('');
     $('#people').innerHTML = TEAM.map(p => `<li><img src="art/${p.art}" alt="" width="320" height="320"><h3>${p.name}</h3><p>${p.role[lang]}</p></li>`).join('');
     all('[data-l]').forEach(e => { e.href = link(e.dataset.l); });
@@ -33,7 +34,7 @@
     return { ...t, name: f.name, find: f.find || f.animal, href: g ? link(t.id + '.play') : `${link('giants.play')}?place=${t.id}` };
   });
   const LONG = 7000; // how long each one stays, in thousandths of a second
-  let now = 0, going = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, held = false, clock;
+  let now = 0, going = !matchMedia('(prefers-reduced-motion:reduce)').matches, seen = true, held = false, clock, turned = -1e4;
   try { now = (+localStorage.getItem('mns-turn') || 0) % turns.length; localStorage.setItem('mns-turn', now + 1); } catch { /* always the first, then */ }
   function show(i) {
     now = (i + turns.length) % turns.length;
@@ -46,7 +47,7 @@
     all('.turn').forEach((t, k) => t.classList.toggle('on', k === now));
     all('.dot').forEach((d, k) => d.setAttribute('aria-current', k === now));
     $('#stop').className = going ? 'going' : ''; $('#stop').setAttribute('aria-label', going ? W.stop : W.start);
-    clearTimeout(clock); if (going && seen && !held && !document.hidden) clock = setTimeout(() => show(now + 1), LONG);
+    clearTimeout(clock); if (going && seen && !held && !document.hidden) clock = setTimeout(() => { turned = performance.now(); show(now + 1); }, LONG);
   }
   function choose(i) { going = false; $('#turns').setAttribute('aria-live', 'polite'); show(i); }
   $('#pick').addEventListener('click', e => {
@@ -55,6 +56,14 @@
   });
   const hold = v => { held = v; show(now); }; // it waits while someone reads or is about to press
   $('#lead').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold(true); }); $('#lead').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hold(false); });
+  // the first touch anywhere, or reaching the Play button with the keyboard, stops the turns, so Play can't change under a finger
+  const rest = e => { if (going && !e.target.closest('#stop')) { going = false; show(now); } };
+  document.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') rest(e); }); $('#lead').addEventListener('focusin', rest);
+  // pressed just as the picture changed: open the game that was there a moment ago
+  $('#turns').addEventListener('click', e => {
+    if (!e.target.closest('.btn') || e.timeStamp - turned > 500) return;
+    e.preventDefault(); show(now - 1); location.href = turns[now].href;
+  });
   document.addEventListener('visibilitychange', () => show(now));
   let x0, y0; $('.scene').addEventListener('touchstart', e => { [x0, y0] = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   $('.scene').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) choose(now + (dx < 0 ? 1 : -1)); });
